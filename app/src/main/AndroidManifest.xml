@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Permission nécessaire pour recevoir l’événement BOOT_COMPLETED après le démarrage du téléphone -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:allowBackup="true"
+        android:label="ReceiverDemo"
+        android:theme="@style/Theme.ReceiverDemo"
+        android:supportsRtl="true">
+
+        <!-- Activité principale lancée au démarrage de l’application -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+
+            <!-- Déclare MainActivity comme écran de lancement -->
+            <intent-filter>
+
+                <!-- Action indiquant que cette Activity est le point d’entrée principal -->
+                <action android:name="android.intent.action.MAIN" />
+
+                <!-- Catégorie indiquant que cette Activity apparaît dans le launcher -->
+                <category android:name="android.intent.category.LAUNCHER" />
+
+            </intent-filter>
+
+        </activity>
+
+        <!-- Receiver statique qui écoute le démarrage complet du téléphone -->
+        <receiver
+            android:name=".BootReceiver"
+            android:enabled="true"
+            android:exported="false">
+
+            <!-- Filtre indiquant que ce receiver réagit à BOOT_COMPLETED -->
+            <intent-filter>
+
+                <!-- Action système envoyée quand Android termine son démarrage -->
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+
+            </intent-filter>
+
+        </receiver>
+
+        <!-- Receiver statique pour recevoir le broadcast custom de l’application -->
+        <receiver
+            android:name=".CustomEventReceiver"
+            android:enabled="true"
+            android:exported="false" />
+
+    </application>
+
+</manifest>
